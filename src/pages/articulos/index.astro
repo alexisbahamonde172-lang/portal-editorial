@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleSummaryCard from '../../components/ArticleSummaryCard.astro';
+import {
+  getAllArticles,
+  getCatalogStats,
+  getEnrichedArticle,
+  type EnrichedArticle,
+} from '../../lib/catalog';
+
+const articles = getAllArticles()
+  .map((article) => getEnrichedArticle(article.slug))
+  .filter((article): article is EnrichedArticle => article !== null);
+
+const stats = getCatalogStats();
+---
+
+<Layout
+  title="Artículos"
+  description="Archivo cronológico completo de guías técnicas, series especializadas y análisis de Informática y Sistemas en Kernel & Red."
+>
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+    <header class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl space-y-4">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+          Archivo · Artículos
+        </p>
+        <h1 class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
+          Artículos
+        </h1>
+        <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+          Índice cronológico completo con todas las entregas del catálogo editorial y su estado de publicación.
+        </p>
+        <p class="font-mono text-xs text-ink-subtle">
+          {stats.totalArticles} artículos &middot; {stats.byStatus.published} publicados &middot;{' '}
+          {stats.byStatus.review} en revisión &middot; {stats.byStatus.draft} borradores &middot;{' '}
+          {stats.byStatus.archived} archivados
+        </p>
+      </div>
+
+      <a
+        href="/"
+        class="inline-flex shrink-0 items-center rounded-md border border-accent/50 bg-surface px-4 py-2 font-mono text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-surface-elevated"
+      >
+        Abrir explorador interactivo &rarr;
+      </a>
+    </header>
+
+    <hr class="my-10 border-border" />
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {articles.map((article) => <ArticleSummaryCard article={article} />)}
+    </div>
+  </section>
+</Layout>

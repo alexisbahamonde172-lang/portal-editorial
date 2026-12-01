@@ -1,0 +1,184 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleSummaryCard from '../../components/ArticleSummaryCard.astro';
+import {
+  getAllAuthors,
+  getArticlesByAuthor,
+  getEnrichedArticle,
+  type Author,
+  type EnrichedArticle,
+} from '../../lib/catalog';
+import { STATUS_META, countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+
+export interface Props {
+  author: Author;
+}
+
+export function getStaticPaths() {
+  return getAllAuthors().map((author) => ({
+    params: { id: author.id },
+    props: { author },
+  }));
+}
+
+const { author } = Astro.props;
+const authorArticles = getArticlesByAuthor(author.id)
+  .map((article) => getEnrichedArticle(article.slug))
+  .filter((article): article is EnrichedArticle => article !== null);
+
+const statusCounts = countArticlesByStatus(authorArticles);
+const totalReadingTime = getTotalReadingTime(authorArticles);
+const authorQuery = encodeURIComponent(author.name);
+
+const statusCards = [
+  {
+    key: 'total',
+    label: 'Total',
+    count: authorArticles.length,
+    dotClass: 'bg-ink-muted',
+    textClass: 'text-ink',
+    href: `/?mode=editorial&q=${authorQuery}`,
+  },
+  {
+    key: 'published',
+    label: STATUS_META.published.pluralLabel,
+    count: statusCounts.published,
+    dotClass: STATUS_META.published.dotClass,
+    textClass: STATUS_META.published.metricTextClass,
+    href: `/?mode=editorial&status=published&q=${authorQuery}`,
+  },
+  {
+    key: 'review',
+    label: STATUS_META.review.pluralLabel,
+    count: statusCounts.review,
+    dotClass: STATUS_META.review.dotClass,
+    textClass: STATUS_META.review.metricTextClass,
+    href: `/?mode=editorial&status=review&q=${authorQuery}`,
+  },
+  {
+    key: 'draft',
+    label: STATUS_META.draft.pluralLabel,
+    count: statusCounts.draft,
+    dotClass: STATUS_META.draft.dotClass,
+    textClass: STATUS_META.draft.metricTextClass,
+    href: `/?mode=editorial&status=draft&q=${authorQuery}`,
+  },
+  {
+    key: 'archived',
+    label: STATUS_META.archived.pluralLabel,
+    count: statusCounts.archived,
+    dotClass: STATUS_META.archived.dotClass,
+    textClass: STATUS_META.archived.metricTextClass,
+    href: `/?mode=editorial&status=archived&q=${authorQuery}`,
+  },
+] as const;
+---
+
+<Layout
+  title={author.name}
+  description={`${author.name} (${author.role}) — ${author.bio}`}
+>
+  <section class="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+    <nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-subtle">
+      <a href="/" class="transition-colors hover:text-ink">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/autores" class="transition-colors hover:text-ink">Autores</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-muted">{author.name}</span>
+    </nav>
+
+    <header class="rounded-lg border border-border bg-surface p-6 sm:p-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+        <span
+          class="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full border font-mono text-base font-medium"
+          style={`border-color: color-mix(in srgb, ${author.avatarColor} 45%, transparent); background-color: color-mix(in srgb, ${author.avatarColor} 14%, transparent); color: ${author.avatarColor};`}
+          aria-hidden="true"
+        >
+          {author.initials}
+        </span>
+
+        <div class="min-w-0 flex-1 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-4xl">
+                {author.name}
+              </h1>
+              <p class="mt-0.5 text-sm text-ink-muted">{author.role}</p>
+            </div>
+
+            <span class="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+              {author.specialty}
+            </span>
+          </div>
+
+          <p class="max-w-3xl text-base leading-relaxed text-ink-muted">
+            {author.bio}
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1 font-mono text-xs text-ink-subtle">
+            <span>
+              {authorArticles.length} {authorArticles.length === 1 ? 'artículo' : 'artículos'} &middot;{' '}
+              {totalReadingTime} min de lectura acumulada
+            </span>
+            <a
+              href={`/?q=${authorQuery}`}
+              class="text-accent transition-colors hover:text-accent-hover"
+            >
+              Filtrar en el catálogo &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-2 gap-2.5 border-t border-border-subtle pt-5 sm:grid-cols-5">
+        {
+          statusCards.map((card) =>
+            card.count > 0 ? (
+              <a
+                href={card.href}
+                class="rounded-md border border-border bg-canvas/50 px-3.5 py-2.5 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
+              >
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+                  <span class:list={['h-1.5 w-1.5 rounded-full', card.dotClass]} aria-hidden="true" />
+                  {card.label}
+                </span>
+                <span class:list={['mt-1 block font-serif text-2xl font-medium', card.textClass]}>
+                  {card.count}
+                </span>
+              </a>
+            ) : (
+              <div class="rounded-md border border-border-subtle bg-canvas/25 px-3.5 py-2.5 opacity-60">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-subtle">
+                  <span class:list={['h-1.5 w-1.5 rounded-full', card.dotClass]} aria-hidden="true" />
+                  {card.label}
+                </span>
+                <span class="mt-1 block font-serif text-2xl font-medium text-ink-subtle">
+                  {card.count}
+                </span>
+              </div>
+            ),
+          )
+        }
+      </div>
+    </header>
+
+    <div class="mt-10">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-serif text-2xl font-medium tracking-tight text-ink">
+          Publicaciones de {author.name}
+        </h2>
+        <span class="font-mono text-xs text-ink-subtle">
+          Ordenadas por fecha reciente
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          authorArticles.map((article) => (
+            <ArticleSummaryCard article={article} showAuthor={false} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

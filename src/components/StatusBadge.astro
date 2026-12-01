@@ -1,0 +1,32 @@
+---
+import type { ArticleStatus } from '../lib/catalog';
+import { STATUS_META } from '../lib/editorial';
+
+export interface Props {
+  status: ArticleStatus;
+  href?: string;
+  class?: string;
+}
+
+const { status, href, class: className = '' } = Astro.props;
+const meta = STATUS_META[status];
+const baseClasses =
+  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium';
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class:list={[baseClasses, meta.badgeClass, 'transition-opacity hover:opacity-85', className]}
+    >
+      <span class:list={['h-1.5 w-1.5 rounded-full', meta.dotClass]} aria-hidden="true" />
+      {meta.label}
+    </a>
+  ) : (
+    <span class:list={[baseClasses, meta.badgeClass, className]}>
+      <span class:list={['h-1.5 w-1.5 rounded-full', meta.dotClass]} aria-hidden="true" />
+      {meta.label}
+    </span>
+  )
+}

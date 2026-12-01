@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  getAllSeries,
+  getArticlesBySeries,
+  getAuthorById,
+  type Author,
+} from '../../lib/catalog';
+import { STATUS_META, countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+
+const seriesList = getAllSeries().map((series) => {
+  const parts = getArticlesBySeries(series.id);
+  const statusCounts = countArticlesByStatus(parts);
+  const totalReadingTime = getTotalReadingTime(parts);
+
+  const authorMap = new Map<string, Author>();
+  for (const part of parts) {
+    const author = getAuthorById(part.authorId);
+    if (author) {
+      authorMap.set(author.id, author);
+    }
+  }
+
+  return {
+    series,
+    parts,
+    statusCounts,
+    totalReadingTime,
+    authors: Array.from(authorMap.values()),
+  };
+});
+
+const totalParts = seriesList.reduce((sum, entry) => sum + entry.parts.length, 0);
+const combinedMinutes = seriesList.reduce((sum, entry) => sum + entry.totalReadingTime, 0);
+---
+
+<Layout
+  title="Series"
+  description="Colecciones editoriales y rutas de lectura estructuradas por entregas."
+>
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+    <header class="max-w-2xl space-y-4">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        Colecciones · Series
+      </p>
+      <h1 class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
+        Series
+      </h1>
+      <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+        Publicaciones seriadas diseñadas para abordar problemas técnicos complejos paso a paso, con continuidad y rigor.
+      </p>
+      <p class="font-mono text-xs text-ink-subtle">
+        {seriesList.length} series &middot; {totalParts} entregas &middot; {combinedMinutes} min totales
+      </p>
+    </header>
+
+    <hr class="my-10 border-border" />
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        seriesList.map(({ series, parts, statusCounts, totalReadingTime, authors }) => (
+          <article class="flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/45 hover:bg-surface-elevated">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span class="uppercase tracking-[0.16em] text-accent">
+                  {parts.length} {parts.length === 1 ? 'entrega' : 'entregas'}
+                </span>
+                <span class="text-ink-subtle">{totalReadingTime} min de lectura</span>
+              </div>
+
+              <div class="space-y-2">
+                <h2 class="font-serif text-2xl font-medium leading-snug tracking-tight text-ink">
+                  <a href={`/series/${series.id}`} class="transition-colors hover:text-accent">
+                    {series.title}
+                  </a>
+                </h2>
+                <p class="text-sm leading-relaxed text-ink-muted">
+                  {series.description}
+                </p>
+              </div>
+
+              <ol class="space-y-1.5 border-t border-border-subtle pt-4">
+                {parts.map((part) => {
+                  const statusMeta = STATUS_META[part.status];
+                  return (
+                    <li>
+                      <a
+                        href={`/articulos/${part.slug}`}
+                        class="group/part flex items-center justify-between gap-3 rounded px-2 py-1.5 text-xs transition-colors hover:bg-canvas/70"
+                      >
+                        <span class="flex min-w-0 items-center gap-2.5">
+                          <span class="font-mono text-[11px] text-accent">
+                            {String(part.seriesOrder ?? 0).padStart(2, '0')}
+                          </span>
+                          <span class="truncate text-ink-muted transition-colors group-hover/part:text-ink">
+                            {part.title}
+                          </span>
+                        </span>
+                        <span class="flex shrink-0 items-center gap-2 font-mono text-[11px] text-ink-subtle">
+                          <span
+                            class:list={['h-1.5 w-1.5 rounded-full', statusMeta.dotClass]}
+                            title={statusMeta.label}
+                            aria-label={statusMeta.label}
+                          />
+                          <span>{part.readingTime}m</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <footer class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 font-mono text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-ink-subtle">
+                <span>
+                  {statusCounts.published}/{parts.length} publicadas
+                </span>
+                {authors.length > 0 && (
+                  <>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{authors.map((a) => a.name).join(', ')}</span>
+                  </>
+                )}
+              </div>
+
+              <div class="flex items-center gap-4">
+                <a
+                  href={`/?series=${series.slug}`}
+                  class="text-ink-muted transition-colors hover:text-ink"
+                >
+                  Filtrar en portada
+                </a>
+                <a
+                  href={`/series/${series.id}`}
+                  class="text-accent transition-colors hover:text-accent-hover"
+                >
+                  Ver ruta de lectura &rarr;
+                </a>
+              </div>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,137 @@
+---
+import type { EnrichedArticle } from '../lib/catalog';
+import { STATUS_META, normalizeSearchText } from '../lib/editorial';
+import { formatEditorialDate } from '../lib/navigation';
+
+export interface Props {
+  article: EnrichedArticle;
+}
+
+const { article } = Astro.props;
+const statusMeta = STATUS_META[article.status];
+
+const searchText = normalizeSearchText(
+  [
+    article.title,
+    article.summary,
+    article.author.name,
+    article.category.name,
+    ...article.tags.map((tag) => tag.label),
+    article.series?.title ?? '',
+  ].join(' '),
+);
+---
+
+<article
+  data-article-card
+  data-id={article.id}
+  data-status={article.status}
+  data-category={article.category.slug}
+  data-tags={article.tags.map((tag) => tag.slug).join(',')}
+  data-series={article.series ? article.series.slug : ''}
+  data-published-at={article.publishedAt}
+  data-reading-time={String(article.readingTime)}
+  data-title-sort={normalizeSearchText(article.title)}
+  data-search={searchText}
+  class:list={[
+    'group min-w-0 flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-all hover:border-accent/45 hover:bg-surface-elevated hover:shadow-lg hover:shadow-black/25',
+    article.status !== 'published' && 'hidden',
+  ]}
+>
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <a
+        href={`/?cat=${article.category.slug}`}
+        data-quick-category={article.category.slug}
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-canvas/60 px-2.5 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
+      >
+        <span
+          class="h-2 w-2 shrink-0 rounded-full"
+          style={`background-color: ${article.category.color}`}
+          aria-hidden="true"
+        />
+        {article.category.name}
+      </a>
+
+      <span
+        class:list={[
+          'hidden items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium group-data-[mode=editorial]/explorer:inline-flex',
+          statusMeta.badgeClass,
+        ]}
+      >
+        <span class:list={['h-1.5 w-1.5 rounded-full', statusMeta.dotClass]} aria-hidden="true" />
+        {statusMeta.label}
+      </span>
+    </div>
+
+    {
+      article.series && (
+        <a
+          href={`/?series=${article.series.slug}`}
+          data-quick-series={article.series.slug}
+          class="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide text-accent transition-colors hover:text-accent-hover"
+        >
+          <span>Parte {article.seriesOrder}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{article.series.title}</span>
+        </a>
+      )
+    }
+
+    <div class="space-y-2.5">
+      <h2 class="font-serif text-2xl font-medium leading-snug tracking-tight text-ink break-words">
+        <a
+          href={`/articulos/${article.slug}`}
+          class="transition-colors hover:text-accent"
+        >
+          {article.title}
+        </a>
+      </h2>
+
+      <p class="text-sm leading-relaxed text-ink-muted">
+        {article.summary}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {
+        article.tags.map((tag) => (
+          <a
+            href={`/?tag=${tag.slug}`}
+            data-quick-tag={tag.slug}
+            class="inline-flex items-center rounded border border-border-subtle bg-canvas/45 px-2 py-0.5 font-mono text-[11px] text-ink-subtle transition-colors hover:border-border hover:text-ink-muted"
+          >
+            #{tag.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <footer class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+    <a
+      href={`/autores/${article.author.id}`}
+      class="group/author flex min-w-0 items-center gap-2.5 transition-colors"
+    >
+      <span
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-medium"
+        style={`border-color: color-mix(in srgb, ${article.author.avatarColor} 40%, transparent); background-color: color-mix(in srgb, ${article.author.avatarColor} 12%, transparent); color: ${article.author.avatarColor};`}
+        aria-hidden="true"
+      >
+        {article.author.initials}
+      </span>
+      <div class="min-w-0">
+        <p class="truncate text-xs font-medium text-ink transition-colors group-hover/author:text-accent">
+          {article.author.name}
+        </p>
+        <p class="truncate text-[11px] text-ink-subtle">{article.author.role}</p>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-2 font-mono text-[11px] text-ink-subtle">
+      <time datetime={article.publishedAt}>{formatEditorialDate(article.publishedAt)}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{article.readingTime} min</span>
+    </div>
+  </footer>
+</article>

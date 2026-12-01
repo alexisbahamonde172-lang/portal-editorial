@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {
+  getAllAuthors,
+  getArticlesByAuthor,
+  getCategoryById,
+} from '../../lib/catalog';
+import { countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+
+const authors = getAllAuthors().map((author) => {
+  const articles = getArticlesByAuthor(author.id);
+  const statusCounts = countArticlesByStatus(articles);
+  const totalReadingTime = getTotalReadingTime(articles);
+  const categoryNames = Array.from(
+    new Set(
+      articles
+        .map((article) => getCategoryById(article.categoryId)?.name)
+        .filter((name): name is string => Boolean(name)),
+    ),
+  );
+
+  return {
+    author,
+    totalCount: articles.length,
+    publishedCount: statusCounts.published,
+    totalReadingTime,
+    categoryNames,
+  };
+});
+
+const totalArticles = authors.reduce((sum, entry) => sum + entry.totalCount, 0);
+---
+
+<Layout
+  title="Autores"
+  description="Directorio editorial de autores, especialidades técnicas y publicaciones del portal."
+>
+  <section class="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+    <header class="max-w-2xl space-y-4">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+        Redacción · Autores
+      </p>
+      <h1 class="font-serif text-4xl font-normal tracking-tight text-ink sm:text-5xl">
+        Autores
+      </h1>
+      <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+        Especialistas en redes e infraestructura, sistemas Linux, bases de datos, ciberseguridad y arquitectura web moderna.
+      </p>
+      <p class="font-mono text-xs text-ink-subtle">
+        {authors.length} autores &middot; {totalArticles} artículos en el catálogo
+      </p>
+    </header>
+
+    <hr class="my-10 border-border" />
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        authors.map(({ author, totalCount, publishedCount, totalReadingTime, categoryNames }) => (
+          <a
+            href={`/autores/${author.id}`}
+            class="group flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
+          >
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <span
+                  class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-medium"
+                  style={`border-color: color-mix(in srgb, ${author.avatarColor} 45%, transparent); background-color: color-mix(in srgb, ${author.avatarColor} 14%, transparent); color: ${author.avatarColor};`}
+                  aria-hidden="true"
+                >
+                  {author.initials}
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <h2 class="font-serif text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-accent">
+                    {author.name}
+                  </h2>
+                  <p class="text-sm text-ink-muted">{author.role}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
+                  {author.specialty}
+                </span>
+                {categoryNames.map((catName) => (
+                  <span class="inline-flex items-center rounded-full border border-border bg-canvas/50 px-2.5 py-0.5 font-mono text-[11px] text-ink-subtle">
+                    {catName}
+                  </span>
+                ))}
+              </div>
+
+              <p class="text-sm leading-relaxed text-ink-muted">
+                {author.bio}
+              </p>
+            </div>
+
+            <footer class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4 font-mono text-xs">
+              <span class="text-ink-subtle">
+                {totalCount} {totalCount === 1 ? 'artículo' : 'artículos'} ({publishedCount}{' '}
+                {publishedCount === 1 ? 'publicado' : 'publicados'}) &middot; {totalReadingTime} min
+              </span>
+              <span class="text-accent transition-transform group-hover:translate-x-0.5">
+                Ver perfil &rarr;
+              </span>
+            </footer>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

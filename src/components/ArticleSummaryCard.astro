@@ -1,0 +1,128 @@
+---
+import type { EnrichedArticle } from '../lib/catalog';
+import { formatEditorialDate } from '../lib/navigation';
+import StatusBadge from './StatusBadge.astro';
+
+export interface Props {
+  article: EnrichedArticle;
+  relationReasons?: string[];
+  showAuthor?: boolean;
+}
+
+const { article, relationReasons = [], showAuthor = true } = Astro.props;
+---
+
+<article
+  class="group min-w-0 flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-all hover:border-accent/45 hover:bg-surface-elevated hover:shadow-lg hover:shadow-black/25"
+>
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <a
+        href={`/?cat=${article.category.slug}`}
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-canvas/60 px-2.5 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
+      >
+        <span
+          class="h-2 w-2 shrink-0 rounded-full"
+          style={`background-color: ${article.category.color}`}
+          aria-hidden="true"
+        />
+        {article.category.name}
+      </a>
+
+      <StatusBadge
+        status={article.status}
+        href={`/?mode=editorial&status=${article.status}`}
+      />
+    </div>
+
+    {
+      relationReasons.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {relationReasons.map((reason) => (
+            <span class="inline-flex items-center rounded border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">
+              {reason}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      article.series && (
+        <a
+          href={`/series/${article.series.id}`}
+          class="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide text-accent transition-colors hover:text-accent-hover"
+        >
+          <span>Parte {article.seriesOrder}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>{article.series.title}</span>
+        </a>
+      )
+    }
+
+    <div class="space-y-2.5">
+      <h3 class="font-serif text-xl font-medium leading-snug tracking-tight text-ink break-words sm:text-2xl">
+        <a
+          href={`/articulos/${article.slug}`}
+          class="transition-colors hover:text-accent"
+        >
+          {article.title}
+        </a>
+      </h3>
+
+      <p class="text-sm leading-relaxed text-ink-muted">
+        {article.summary}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {
+        article.tags.map((tag) => (
+          <a
+            href={`/?tag=${tag.slug}`}
+            class="inline-flex items-center rounded border border-border-subtle bg-canvas/45 px-2 py-0.5 font-mono text-[11px] text-ink-subtle transition-colors hover:border-border hover:text-ink-muted"
+          >
+            #{tag.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <footer class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+    {
+      showAuthor ? (
+        <a
+          href={`/autores/${article.author.id}`}
+          class="group/author flex min-w-0 items-center gap-2.5 transition-colors"
+        >
+          <span
+            class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-medium"
+            style={`border-color: color-mix(in srgb, ${article.author.avatarColor} 40%, transparent); background-color: color-mix(in srgb, ${article.author.avatarColor} 12%, transparent); color: ${article.author.avatarColor};`}
+            aria-hidden="true"
+          >
+            {article.author.initials}
+          </span>
+          <div class="min-w-0">
+            <p class="truncate text-xs font-medium text-ink transition-colors group-hover/author:text-accent">
+              {article.author.name}
+            </p>
+            <p class="truncate text-[11px] text-ink-subtle">{article.author.role}</p>
+          </div>
+        </a>
+      ) : (
+        <span class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
+          <a href={`/articulos/${article.slug}`} class="transition-colors hover:text-accent">
+            Leer artículo &rarr;
+          </a>
+        </span>
+      )
+    }
+
+    <div class="flex items-center gap-2 font-mono text-[11px] text-ink-subtle">
+      <time datetime={article.publishedAt}>{formatEditorialDate(article.publishedAt)}</time>
+      <span aria-hidden="true">&middot;</span>
+      <span>{article.readingTime} min</span>
+    </div>
+  </footer>
+</article>

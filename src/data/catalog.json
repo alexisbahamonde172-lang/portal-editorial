@@ -1,0 +1,836 @@
+{
+  "meta": {
+    "apiVersion": "1.0",
+    "generatedAt": "2026-12-01T12:00:00Z",
+    "source": "kernel-y-red-cms-api",
+    "locale": "es",
+    "theme": "Informática y Sistemas: Redes, Linux, Bases de Datos, Ciberseguridad y Desarrollo Web"
+  },
+  "authors": [
+    {
+      "id": "aut-01",
+      "slug": "valeria-morales",
+      "name": "Valeria Morales",
+      "role": "Ingeniera de Redes Senior",
+      "bio": "Opera redes troncales corporativas, sistemas autónomos con BGP y plataformas DNS autoritativas de alta disponibilidad. Documenta arquitecturas de enrutamiento y metodologías de diagnóstico de tráfico en producción.",
+      "initials": "VM",
+      "avatarColor": "#d4a359",
+      "specialty": "DNS, BGP y Enrutamiento IP"
+    },
+    {
+      "id": "aut-02",
+      "slug": "hector-salgado",
+      "name": "Héctor Salgado",
+      "role": "SysAdmin Linux Principal",
+      "bio": "Administra flotas de servidores Linux bare-metal y clústeres de contenedores orientados a baja latencia y alta confiabilidad. Se enfoca en systemd, cgroups v2, observabilidad del kernel y automatización reproducible.",
+      "initials": "HS",
+      "avatarColor": "#5ea88a",
+      "specialty": "Administración Linux, systemd y Contenedores"
+    },
+    {
+      "id": "aut-03",
+      "slug": "natalia-paredes",
+      "name": "Natalia Paredes",
+      "role": "Arquitecta de Datos",
+      "bio": "Diseña modelos relacionales de gran escala, estrategias de particionamiento y planes de recuperación ante desastres en motores SQL. Lidera auditorías de rendimiento basadas en planes de ejecución e indexación selectiva.",
+      "initials": "NP",
+      "avatarColor": "#5b9bd5",
+      "specialty": "Modelado Relacional, SQL y Optimización"
+    },
+    {
+      "id": "aut-04",
+      "slug": "rodrigo-echeverria",
+      "name": "Rodrigo Echeverría",
+      "role": "Analista de Seguridad",
+      "bio": "Especializado en endurecimiento de sistemas operativos, arquitecturas Zero-Trust y protección de servicios expuestos por red. Audita controles criptográficos, autenticación mTLS y superficie de ataque en APIs.",
+      "initials": "RE",
+      "avatarColor": "#c97b63",
+      "specialty": "Hardening, Zero-Trust y Seguridad Defensiva"
+    },
+    {
+      "id": "aut-05",
+      "slug": "clara-mendoza",
+      "name": "Clara Mendoza",
+      "role": "Frontend Lead & Arquitecta Web",
+      "bio": "Construye aplicaciones y portales técnicos rápidos priorizando estándares web, tipado estricto y cero complejidad innecesaria. Investiga compilación estática con Astro, contratos de API y métricas reales de rendimiento.",
+      "initials": "CM",
+      "avatarColor": "#9b87d4",
+      "specialty": "Arquitectura Web, TypeScript, Astro y Performance"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-01",
+      "name": "Redes e Infraestructura",
+      "slug": "redes-e-infraestructura",
+      "description": "Resolución DNS, direccionamiento IP, enrutamiento BGP, balanceo de carga y diagnóstico de tráfico.",
+      "color": "#d4a359"
+    },
+    {
+      "id": "cat-02",
+      "name": "Sistemas y Linux",
+      "slug": "sistemas-y-linux",
+      "description": "Internos del kernel, systemd, aislamiento con contenedores, observabilidad del host y automatización operativa.",
+      "color": "#5ea88a"
+    },
+    {
+      "id": "cat-03",
+      "name": "Bases de Datos",
+      "slug": "bases-de-datos",
+      "description": "Modelado relacional, optimización de consultas SQL, índices avanzados, concurrencia y recuperación PITR.",
+      "color": "#5b9bd5"
+    },
+    {
+      "id": "cat-04",
+      "name": "Ciberseguridad",
+      "slug": "ciberseguridad",
+      "description": "Arquitecturas Zero-Trust, hardening de servidores, seguridad en APIs y automatización de certificados TLS.",
+      "color": "#c97b63"
+    },
+    {
+      "id": "cat-05",
+      "name": "Arquitectura y Desarrollo Web",
+      "slug": "arquitectura-y-desarrollo-web",
+      "description": "Arquitectura de islas, contratos tipados con TypeScript, caché HTTP, Core Web Vitals y sistemas de diseño.",
+      "color": "#9b87d4"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-01",
+      "label": "DNS",
+      "slug": "dns"
+    },
+    {
+      "id": "tag-02",
+      "label": "Linux",
+      "slug": "linux"
+    },
+    {
+      "id": "tag-03",
+      "label": "SQL",
+      "slug": "sql"
+    },
+    {
+      "id": "tag-04",
+      "label": "Docker",
+      "slug": "docker"
+    },
+    {
+      "id": "tag-05",
+      "label": "API",
+      "slug": "api"
+    },
+    {
+      "id": "tag-06",
+      "label": "Hardening",
+      "slug": "hardening"
+    },
+    {
+      "id": "tag-07",
+      "label": "Performance",
+      "slug": "performance"
+    },
+    {
+      "id": "tag-08",
+      "label": "TypeScript",
+      "slug": "typescript"
+    },
+    {
+      "id": "tag-09",
+      "label": "Astro",
+      "slug": "astro"
+    },
+    {
+      "id": "tag-10",
+      "label": "Zero-Trust",
+      "slug": "zero-trust"
+    },
+    {
+      "id": "tag-11",
+      "label": "Routing",
+      "slug": "routing"
+    },
+    {
+      "id": "tag-12",
+      "label": "Automatización",
+      "slug": "automatizacion"
+    },
+    {
+      "id": "tag-13",
+      "label": "Observabilidad",
+      "slug": "observabilidad"
+    },
+    {
+      "id": "tag-14",
+      "label": "TLS",
+      "slug": "tls"
+    }
+  ],
+  "series": [
+    {
+      "id": "ser-01",
+      "title": "DNS y Enrutamiento desde cero",
+      "slug": "dns-y-enrutamiento-desde-cero",
+      "description": "Recorrido técnico desde la resolución recursiva de nombres y subredes CIDR hasta BGP Anycast y diagnóstico de paquetes en producción."
+    },
+    {
+      "id": "ser-02",
+      "title": "Administración Linux en producción",
+      "slug": "administracion-linux-en-produccion",
+      "description": "Fundamentos avanzados para operar servidores Linux: unidades systemd, cgroups v2, contenedores Docker, eBPF y automatización idempotente."
+    },
+    {
+      "id": "ser-03",
+      "title": "Diseño y optimización de bases de datos",
+      "slug": "diseno-y-optimizacion-de-bases-de-datos",
+      "description": "Guía práctica sobre modelado relacional, lectura de planes de ejecución SQL, índices, particionamiento y copias de seguridad PITR."
+    },
+    {
+      "id": "ser-04",
+      "title": "Arquitectura web moderna",
+      "slug": "arquitectura-web-moderna",
+      "description": "Patrones de arquitectura web centrados en HTML primero con Astro, contratos tipados en TypeScript y optimización real de Core Web Vitals."
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-01",
+      "slug": "resolucion-dns-recursiva-y-autoritativa-desde-cero",
+      "title": "Resolución DNS recursiva y autoritativa desde cero: delegación, caché y TTL",
+      "summary": "Cómo viaja una consulta desde el stub resolver del sistema operativo hasta los servidores raíz, TLD y autoritativos sin perder consistencia ni rendimiento.",
+      "content": [
+        {
+          "heading": "El trayecto desde /etc/resolv.conf hasta la raíz",
+          "body": "Cuando una aplicación invoca getaddrinfo, el resolver local consulta primero su caché o reenvía la petición hacia un servidor recursivo como Unbound o systemd-resolved. Si la entrada no está en caché, el recursor parte de los servidores raíz para obtener la delegación hacia el dominio de nivel superior (.com, .org o .dev) y continúa descendiendo por la jerarquía."
+        },
+        {
+          "heading": "Servidores autoritativos, registros NS y glue records",
+          "body": "Al llegar al servidor autoritativo del dominio, este entrega la respuesta definitiva de registros A, AAAA, MX o TXT acompañada del indicador AA (Authoritative Answer). Cuando los servidores de nombres viven dentro de la misma zona que administran, los glue records en la zona padre evitan bucles circulares al resolver el propio servidor autoritativo."
+        },
+        {
+          "heading": "Equilibrio práctico de TTL y caché negativa",
+          "body": "Fijar un TTL excesivamente bajo satura los servidores autoritativos y añade latencia de resolución en cada conexión nueva, mientras que un TTL de varios días complica migraciones urgentes de IP. Además, el registro SOA controla la caché negativa (NXDOMAIN), un detalle frecuente cuando un subdominio recién creado tarda minutos en volverse visible."
+        }
+      ],
+      "publishedAt": "2026-01-12",
+      "readingTime": 10,
+      "authorId": "aut-01",
+      "categoryId": "cat-01",
+      "tagIds": ["tag-01", "tag-11", "tag-07"],
+      "seriesId": "ser-01",
+      "seriesOrder": 1,
+      "relatedIds": ["art-02", "art-03", "art-18"],
+      "status": "published"
+    },
+    {
+      "id": "art-02",
+      "slug": "subredes-cidr-y-tablas-de-enrutamiento-en-linux",
+      "title": "Subredes CIDR, LPM y tablas de enrutamiento en Linux con iproute2",
+      "summary": "Reglas exactas del emparejamiento por prefijo más largo, segmentación de redes IPv4/IPv6 y enrutamiento basado en políticas en el kernel Linux.",
+      "content": [
+        {
+          "heading": "Segmentación CIDR sin desperdicio de espacio",
+          "body": "El direccionamiento sin clases reemplazó las rígidas clases A, B y C permitiendo dividir bloques según necesidades reales mediante máscaras de longitud variable (/24, /26 o /29 en enlaces punto a punto). Calcular correctamente dirección de red, broadcast y rango utilizable evita solapamientos silenciosos entre VPCs y redes locales."
+        },
+        {
+          "heading": "Longest Prefix Match en la tabla FIB del kernel",
+          "body": "Al reenviar un paquete IP, el kernel no evalúa las rutas por orden de inserción sino seleccionando siempre el prefijo más específico (/28 antes que /24 y /24 antes que 0.0.0.0/0). Inspeccionar el árbol de decisiones con ip route get revela de inmediato qué interfaz y puerta de enlace tomará un destino concreto."
+        },
+        {
+          "heading": "Múltiples tablas con ip rule para hosts multi-homed",
+          "body": "Un servidor con dos interfaces en subredes distintas sufre tráfico asimétrico si responde por la puerta de enlace predeterminada en lugar de la interfaz por la que recibió la petición. Definir tablas secundarias en /etc/iproute2/rt_tables junto a reglas por IP origen resuelve el problema de raíz."
+        }
+      ],
+      "publishedAt": "2026-02-02",
+      "readingTime": 11,
+      "authorId": "aut-01",
+      "categoryId": "cat-01",
+      "tagIds": ["tag-11", "tag-02", "tag-01"],
+      "seriesId": "ser-01",
+      "seriesOrder": 2,
+      "relatedIds": ["art-01", "art-03", "art-05"],
+      "status": "published"
+    },
+    {
+      "id": "art-03",
+      "slug": "bgp-anycast-y-alta-disponibilidad-entre-regiones",
+      "title": "BGP Anycast y alta disponibilidad entre regiones sin depender de DNS lento",
+      "summary": "Cómo anunciar un mismo prefijo IP desde múltiples puntos de presencia y mantener sesiones estables con BFD, RPKI y drenado limpio.",
+      "content": [
+        {
+          "heading": "Por qué Anycast supera a las listas DNS rotativas",
+          "body": "Cambiar registros DNS ante la caída de un centro de datos queda atrapado en cachés intermedias que ignoran TTL cortos. Con BGP Anycast, varios puntos de presencia anuncian el mismo prefijo /24 IPv4 o /48 IPv6 y el enrutamiento de Internet dirige cada usuario hacia el nodo topológicamente más cercano."
+        },
+        {
+          "heading": "Atributos BGP, AS-Path prepending y RPKI",
+          "body": "Controlar por dónde entra y sale el tráfico exige combinar Local Preference en rutas salientes con comunidades BGP o AS-Path prepending hacia los proveedores de tránsito. Publicar además objetos ROA mediante RPKI protege los prefijos anunciados frente a secuestros de ruta accidentales o maliciosos."
+        },
+        {
+          "heading": "Convergencia rápida con BFD y graceful shutdown",
+          "body": "Los temporizadores BGP clásicos de 90 segundos resultan inaceptables para servicios en tiempo real. Activar Bidirectional Forwarding Detection (BFD) detecta enlaces caídos en decenas de milisegundos, mientras que la comunidad estándar GRACEFUL_SHUTDOWN permite retirar un nodo por mantenimiento sin pérdida de paquetes."
+        }
+      ],
+      "publishedAt": "2026-02-24",
+      "readingTime": 12,
+      "authorId": "aut-01",
+      "categoryId": "cat-01",
+      "tagIds": ["tag-11", "tag-01", "tag-13"],
+      "seriesId": "ser-01",
+      "seriesOrder": 3,
+      "relatedIds": ["art-01", "art-02", "art-04"],
+      "status": "published"
+    },
+    {
+      "id": "art-04",
+      "slug": "diagnostico-de-paquetes-con-tcpdump-mtr-y-dig",
+      "title": "Diagnóstico de red en campo con tcpdump, mtr, ss y dig",
+      "summary": "Metodología por capas para aislar pérdida de paquetes, retransmisiones TCP, asimetrías y fallos de resolución DNS directamente desde consola.",
+      "content": [
+        {
+          "heading": "Aislar la capa antes de reiniciar servicios",
+          "body": "Ante un fallo intermitente de conectividad, avanzar metódicamente desde enlace físico e IP hasta transporte y DNS evita cambios a ciegas. Verificar primero sockets locales con ss -tunap y estados de vecinos ARP o NDP descarta cuellos de botella en el propio host."
+        },
+        {
+          "heading": "Lectura efectiva de trazas mtr y respuestas dig",
+          "body": "Un pico de pérdida en un salto intermedio de mtr sin impacto en los saltos finales suele indicar limitación de ICMP en el plano de control del router, no congestión real. Para DNS, usar dig +trace y dig +dnssec contrasta si el error nace en el recursor corporativo o en la delegación autoritativa."
+        },
+        {
+          "heading": "Filtros BPF precisos en tcpdump",
+          "body": "Capturar tráfico sin filtros en interfaces de 10 Gbps satura el disco y descarta paquetes en el anillo del kernel. Construir filtros Berkeley Packet Filter acotados a host, puerto y banderas TCP como tcp[tcpflags] & (tcp-syn|tcp-rst) != 0 expone al instante rechazos silenciosos y handshakes incompletos."
+        }
+      ],
+      "publishedAt": "2026-11-16",
+      "readingTime": 9,
+      "authorId": "aut-01",
+      "categoryId": "cat-01",
+      "tagIds": ["tag-01", "tag-11", "tag-02", "tag-13"],
+      "seriesId": "ser-01",
+      "seriesOrder": 4,
+      "relatedIds": ["art-02", "art-03", "art-07"],
+      "status": "review"
+    },
+    {
+      "id": "art-05",
+      "slug": "systemd-servicios-cgroups-v2-y-limites-de-recursos",
+      "title": "systemd en producción: unidades, cgroups v2 y aislamiento de recursos",
+      "summary": "Cómo configurar servicios resilientes con MemoryHigh, cuotas de CPU, reinicios controlados y sandboxing nativo sin scripts frágiles.",
+      "content": [
+        {
+          "heading": "Ciclo de vida real de una unidad systemd",
+          "body": "Definir correctamente Type=exec o Type=notify junto a Restart=on-failure y RestartSec acotado evita bucles de arranque que saturan los logs del sistema. Además, configurar TimeoutStopSec acorde al drenado de conexiones garantiza apagados limpios antes de recibir SIGKILL."
+        },
+        {
+          "heading": "Control de presión con cgroups v2",
+          "body": "La jerarquía unificada de cgroups v2 permite distinguir entre un umbral blando (MemoryHigh), que frena asignaciones mediante presión de memoria, y un límite duro (MemoryMax) que dispara el OOM killer únicamente dentro del slice del servicio. Combinarlo con CPUQuota y IOWeight impide que una tarea secundaria ahogue al proceso principal."
+        },
+        {
+          "heading": "Endurecimiento declarativo en el archivo .service",
+          "body": "Directivas integradas como ProtectSystem=strict, PrivateTmp=yes, NoNewPrivileges=yes y CapabilityBoundingSet reducen drásticamente el alcance de una vulnerabilidad en tiempo de ejecución. Comprobar el puntaje resultante con systemd-analyze security convierte este endurecimiento en una práctica verificable."
+        }
+      ],
+      "publishedAt": "2026-03-10",
+      "readingTime": 11,
+      "authorId": "aut-02",
+      "categoryId": "cat-02",
+      "tagIds": ["tag-02", "tag-07", "tag-12"],
+      "seriesId": "ser-02",
+      "seriesOrder": 1,
+      "relatedIds": ["art-06", "art-07", "art-02"],
+      "status": "published"
+    },
+    {
+      "id": "art-06",
+      "slug": "contenedores-docker-y-namespaces-del-kernel-linux",
+      "title": "Contenedores Docker por dentro: namespaces, overlayfs y seguridad en runtime",
+      "summary": "Desmitificando cómo el kernel Linux aísla procesos en contenedores y qué configuraciones son indispensables para operar imágenes ligeras y seguras.",
+      "content": [
+        {
+          "heading": "Namespaces y sistemas de archivos en capas",
+          "body": "Un contenedor no es una máquina virtual ligera sino un conjunto de procesos estándar del kernel aislados mediante namespaces PID, NET, MNT, IPC y UTS. El sistema de archivos OverlayFS superpone capas inmutables de solo lectura bajo una capa superior efímera de escritura (copy-on-write)."
+        },
+        {
+          "heading": "Construcciones multi-etapa e imágenes sin privilegios",
+          "body": "Compilar artefactos dentro de una imagen final cargada de compiladores y gestores de paquetes multiplica el tamaño y la superficie de vulnerabilidades. Separar la etapa de compilación de una imagen base mínima y declarar USER no privilegiado elimina riesgos comunes desde el Dockerfile."
+        },
+        {
+          "heading": "Capacidades Linux, seccomp y sistema de archivos de solo lectura",
+          "body": "Ejecutar con --read-only, montar volúmenes temporales explícitos y eliminar capacidades con --cap-drop=ALL restringe incluso procesos comprometidos dentro del contenedor. Ajustar políticas seccomp y evitar el montaje del socket /var/run/docker.sock protege el host subyacente."
+        }
+      ],
+      "publishedAt": "2026-04-01",
+      "readingTime": 10,
+      "authorId": "aut-02",
+      "categoryId": "cat-02",
+      "tagIds": ["tag-04", "tag-02", "tag-06"],
+      "seriesId": "ser-02",
+      "seriesOrder": 2,
+      "relatedIds": ["art-05", "art-08", "art-19"],
+      "status": "published"
+    },
+    {
+      "id": "art-07",
+      "slug": "observabilidad-del-sistema-con-ebpf-perf-y-journald",
+      "title": "Observabilidad del sistema Linux con eBPF, perf, PSI y journald",
+      "summary": "Cómo detectar contención de CPU, saturación de disco y picos de latencia en el kernel usando métricas Pressure Stall Information y herramientas eBPF.",
+      "content": [
+        {
+          "heading": "Pressure Stall Information (PSI) más allá del load average",
+          "body": "El clásico promedio de carga mezcla procesos ejecutables con hilos bloqueados en E/S sin indicar cuánto tiempo real esperaron por recursos. Leer /proc/pressure/cpu, memory e io expone directamente el porcentaje de tiempo en que las tareas quedaron detenidas por falta de CPU, páginas o disco."
+        },
+        {
+          "heading": "Inspección segura en producción con herramientas eBPF",
+          "body": "Programas eBPF verificados por el kernel permiten medir histogramas de latencia de disco (biolatency), fallos de ejecución (execsnoop) o retransmisiones TCP (tcpretrans) sin recompilar módulos ni reiniciar servicios. Su sobrecarga acotada habilita diagnóstico fino incluso bajo carga sostenida."
+        },
+        {
+          "heading": "Registro estructurado y retención en systemd-journald",
+          "body": "Configurar SystemMaxUse, RateLimitBurst y almacenamiento persistente en /var/log/journal evita que un servicio ruidoso llene la partición raíz. Consultar por unidad y prioridad con journalctl -u servicio -p warning --since '1 hour ago' acelera la correlación de incidentes."
+        }
+      ],
+      "publishedAt": "2026-04-22",
+      "readingTime": 11,
+      "authorId": "aut-02",
+      "categoryId": "cat-02",
+      "tagIds": ["tag-02", "tag-13", "tag-07"],
+      "seriesId": "ser-02",
+      "seriesOrder": 3,
+      "relatedIds": ["art-05", "art-04", "art-08"],
+      "status": "published"
+    },
+    {
+      "id": "art-08",
+      "slug": "automatizacion-idempotente-de-servidores-con-ansible",
+      "title": "Automatización idempotente de servidores Linux con Ansible y validación en CI",
+      "summary": "Estrategias para mantener flotas homogéneas mediante roles versionados, modo check, inventario dinámico y pruebas automatizadas antes de producción.",
+      "content": [
+        {
+          "heading": "Idempotencia real frente a scripts imperativos",
+          "body": "Ejecutar secuencias ad-hoc de shell sobre servidores vivos introduce desviación de configuración difícil de rastrear con el paso de los meses. Escribir playbooks declarativos donde módulos nativos comprueban el estado deseado garantiza que ejecutar el mismo rol diez veces produzca exactamente el mismo resultado."
+        },
+        {
+          "heading": "Estructura modular de roles, handlers y variables cifradas",
+          "body": "Separar inventarios por entorno, encapsular tareas repetibles en roles y activar handlers solo cuando cambia una plantilla evita reinicios innecesarios de demonios críticos. Almacenar credenciales sensibles cifradas con Ansible Vault o recuperadas en tiempo de ejecución mantiene limpio el repositorio Git."
+        },
+        {
+          "heading": "Verificación previa con Molecule y --check --diff",
+          "body": "Probar cada cambio en contenedores efímeros mediante Molecule antes de aplicarlo sobre hosts reales detecta errores de sintaxis, rutas o permisos en segundos. En producción, lanzar primero --check --diff permite revisar el impacto exacto archivo por archivo."
+        }
+      ],
+      "publishedAt": "2026-11-20",
+      "readingTime": 9,
+      "authorId": "aut-02",
+      "categoryId": "cat-02",
+      "tagIds": ["tag-12", "tag-02", "tag-06"],
+      "seriesId": "ser-02",
+      "seriesOrder": 4,
+      "relatedIds": ["art-05", "art-06", "art-16"],
+      "status": "review"
+    },
+    {
+      "id": "art-09",
+      "slug": "modelado-relacional-normalizacion-y-claves-efectivas",
+      "title": "Modelado relacional pragmático: normalización, claves subrogadas y restricciones",
+      "summary": "Criterios de diseño para modelar entidades sin anomalías de actualización, elegir claves primarias eficientes y hacer cumplir invariantes en la base de datos.",
+      "content": [
+        {
+          "heading": "Normalización como defensa contra datos contradictorios",
+          "body": "Almacenar copias repetidas de direcciones, nombres o estados derivados dentro de múltiples tablas obliga a sincronizar cada mutación en todo el código de aplicación. Llevar el esquema base hasta tercera forma normal (3FN) y desnormalizar solo tras medir cuellos de lectura evita inconsistencias costosas."
+        },
+        {
+          "heading": "UUIDv7 frente a secuencias BIGSERIAL e impacto en B-Tree",
+          "body": "Los identificadores UUIDv4 completamente aleatorios fragmentan las páginas hoja de los índices B-Tree y degradan el caché de búferes en inserciones intensivas. Usar enteros de 64 bits internos o UUIDv7 ordenados por marca temporal preserva la localidad secuencial de disco sin sacrificar generación distribuida."
+        },
+        {
+          "heading": "Restricciones declarativas en el motor SQL",
+          "body": "Validar unicidad, rangos numéricos y claves foráneas únicamente en la capa HTTP falla ante escrituras concurrentes o scripts de mantenimiento. Definir constraints CHECK, UNIQUE parciales y FOREIGN KEY convierte la integridad de negocio en una garantía física del motor."
+        }
+      ],
+      "publishedAt": "2026-05-11",
+      "readingTime": 10,
+      "authorId": "aut-03",
+      "categoryId": "cat-03",
+      "tagIds": ["tag-03", "tag-07"],
+      "seriesId": "ser-03",
+      "seriesOrder": 1,
+      "relatedIds": ["art-10", "art-11", "art-17"],
+      "status": "published"
+    },
+    {
+      "id": "art-10",
+      "slug": "planes-de-ejecucion-sql-e-indices-btree-gin-y-parciales",
+      "title": "Planes de ejecución SQL e índices B-Tree, GIN y parciales sin adivinar",
+      "summary": "Cómo leer EXPLAIN ANALYZE BUFFERS, detectar escaneos secuenciales costosos y diseñar índices compuestos y parciales de alto impacto.",
+      "content": [
+        {
+          "heading": "Interpretar EXPLAIN (ANALYZE, BUFFERS) más allá del costo estimado",
+          "body": "El costo que muestra EXPLAIN sin ejecutar la consulta es solo una estimación del planificador basada en estadísticas de tabla. Añadir ANALYZE y BUFFERS revela filas reales descartadas por filtros, lecturas físicas en disco y aciertos en shared_buffers, evidenciando dónde se consume realmente el tiempo."
+        },
+        {
+          "heading": "Orden de columnas en índices compuestos e INCLUDE",
+          "body": "En un índice B-Tree compuesto (estado, creado_en), las condiciones por igualdad deben preceder a los predicados de rango para acotar el recorrido del árbol. Añadir columnas adicionales mediante INCLUDE permite resolver consultas mediante Index Only Scan sin acceder al heap principal."
+        },
+        {
+          "heading": "Índices parciales y GIN para cargas especializadas",
+          "body": "Cuando el noventa y cinco por ciento de las filas ya están cerradas o archivadas, indexar únicamente WHERE estado = 'pendiente' reduce el tamaño del índice en un orden de magnitud. Para búsquedas sobre documentos JSONB o texto completo, los índices invertidos GIN ofrecen latencias constantes con un costo moderado en escritura."
+        }
+      ],
+      "publishedAt": "2026-06-03",
+      "readingTime": 12,
+      "authorId": "aut-03",
+      "categoryId": "cat-03",
+      "tagIds": ["tag-03", "tag-07", "tag-13"],
+      "seriesId": "ser-03",
+      "seriesOrder": 2,
+      "relatedIds": ["art-09", "art-11", "art-17"],
+      "status": "published"
+    },
+    {
+      "id": "art-11",
+      "slug": "particionamiento-replicacion-y-backups-pitr-sin-caidas",
+      "title": "Particionamiento declarativo, replicación y recuperación PITR en bases de datos",
+      "summary": "Arquitectura operativa para mantener tablas históricas ágiles, escalar lecturas en réplicas y garantizar restauración exacta al segundo.",
+      "content": [
+        {
+          "heading": "Cuándo particionar por rango temporal",
+          "body": "Superadas decenas de millones de filas en registros de eventos o auditoría, borrar datos antiguos con DELETE genera fragmentación masiva y presión en autovacuum. El particionamiento declarativo por mes o semana permite retirar particiones vencidas instantáneamente con DROP TABLE o DETACH PARTITION."
+        },
+        {
+          "heading": "Replicación física por streaming y retardo de réplica",
+          "body": "Distribuir consultas analíticas hacia réplicas de lectura protege al nodo primario de saturación de CPU e IOPS. Medir continuamente el retardo de replicación en bytes y milisegundos evita que lecturas posteriores a una escritura lean estado atrasado de forma inesperada."
+        },
+        {
+          "heading": "Copias base + archivado WAL para Point-in-Time Recovery",
+          "body": "Un volcado nocturno pg_dump no protege las transacciones ocurridas durante la jornada laboral ni escala en bases de cientos de gigabytes. Combinar backups físicos incrementales con archivado continuo de segmentos WAL habilita restaurar el clúster al segundo exacto previo a un error humano, siempre que los simulacros de restauración se prueben periódicamente."
+        }
+      ],
+      "publishedAt": "2026-11-23",
+      "readingTime": 11,
+      "authorId": "aut-03",
+      "categoryId": "cat-03",
+      "tagIds": ["tag-03", "tag-12", "tag-02"],
+      "seriesId": "ser-03",
+      "seriesOrder": 3,
+      "relatedIds": ["art-09", "art-10", "art-16"],
+      "status": "review"
+    },
+    {
+      "id": "art-12",
+      "slug": "arquitectura-de-islas-con-astro-y-html-primero",
+      "title": "Arquitectura de islas con Astro: HTML primero y JavaScript bajo demanda",
+      "summary": "Cómo diseñar sitios técnicos veloces enviando HTML semántico desde la compilación y reservando el JavaScript cliente para interactividad puntual.",
+      "content": [
+        {
+          "heading": "El problema de hidratar documentos estáticos como aplicaciones SPA",
+          "body": "Despachar cientos de kilobytes de runtime para renderizar artículos, tablas y menús de navegación penaliza especialmente dispositivos móviles y redes lentas. El navegador procesa HTML y CSS nativos mucho antes de que cualquier bundle complejo termine de parsearse e hidratarse."
+        },
+        {
+          "heading": "Separar contenido estático de fronteras interactivas",
+          "body": "Con Astro, las plantillas, colecciones y rutas dinámicas generan HTML puro en tiempo de compilación con cero JavaScript por defecto. Cuando una página necesita filtros en vivo o un selector de vista, pequeños scripts vanilla o islas aisladas hidratan únicamente ese bloque concreto."
+        },
+        {
+          "heading": "Mantenibilidad a largo plazo con menos dependencias",
+          "body": "Reducir la cadena de dependencias del lado cliente disminuye vulnerabilidades transitivas y rupturas entre versiones mayores de frameworks. El código de interfaz permanece más cercano a las APIs estándar del DOM y de la plataforma web."
+        }
+      ],
+      "publishedAt": "2026-06-24",
+      "readingTime": 8,
+      "authorId": "aut-05",
+      "categoryId": "cat-05",
+      "tagIds": ["tag-09", "tag-07", "tag-08"],
+      "seriesId": "ser-04",
+      "seriesOrder": 1,
+      "relatedIds": ["art-13", "art-14", "art-22"],
+      "status": "published"
+    },
+    {
+      "id": "art-13",
+      "slug": "contratos-api-tipados-de-extremo-a-extremo-con-typescript",
+      "title": "Contratos de API tipados de extremo a extremo con TypeScript estricto",
+      "summary": "Estrategias para modelar respuestas normalizadas, validar esquemas en frontera y evitar errores silenciosos entre backend, datos JSON y vistas web.",
+      "content": [
+        {
+          "heading": "Desconfiar de las fronteras externas con tipos explícitos",
+          "body": "Un archivo JSON o respuesta HTTP puede mutar fuera de nuestro control aunque el compilador confíe en una aserción optimista. Definir interfaces estrictas para entidades normalizadas y separar claramente los tipos de entrada cruda de los modelos enriquecidos contiene errores en un único punto."
+        },
+        {
+          "heading": "Uniones discriminadas y exhaustividad en compilación",
+          "body": "Modelar estados de flujo (published, review, draft, archived) o resultados de carga mediante uniones literales obliga a cubrir cada variante en tablas de estilos y contadores. Activar strict y verbatimModuleSyntax en tsconfig.json previene fugas de importaciones en tiempo de ejecución."
+        },
+        {
+          "heading": "Evolución sin romper consumidores existentes",
+          "body": "Preferir cambios aditivos en campos opcionales y mantener identificadores estables permite actualizar el frontend y los endpoints de forma independiente. Cuando una propiedad cambia de significado, mantener compatibilidad temporal simplifica despliegues sin ventanas de mantenimiento."
+        }
+      ],
+      "publishedAt": "2026-07-16",
+      "readingTime": 9,
+      "authorId": "aut-05",
+      "categoryId": "cat-05",
+      "tagIds": ["tag-05", "tag-08", "tag-09"],
+      "seriesId": "ser-04",
+      "seriesOrder": 2,
+      "relatedIds": ["art-12", "art-14", "art-22"],
+      "status": "published"
+    },
+    {
+      "id": "art-14",
+      "slug": "rendimiento-web-cache-http-y-core-web-vitals-reales",
+      "title": "Rendimiento web real: caché HTTP, compresión y Core Web Vitals medibles",
+      "summary": "Guía operativa para optimizar LCP, CLS e INP combinando cabeceras Cache-Control inmutables, compresión Brotli y carga controlada de fuentes.",
+      "content": [
+        {
+          "heading": "Cabeceras Cache-Control para HTML frente a activos con hash",
+          "body": "Servir documentos HTML con revalidación rápida (must-revalidate o stale-while-revalidate) mientras CSS y scripts con huella criptográfica llevan max-age=31536000, immutable equilibra frescura inmediata y velocidad en visitas repetidas. Este patrón evita servir páginas obsoletas que apunten a hojas de estilo borradas."
+        },
+        {
+          "heading": "Proteger LCP, CLS e INP desde la arquitectura",
+          "body": "Un Largest Contentful Paint veloz exige CSS ligero, preconexión a orígenes críticos de fuentes y evitar cadenas de peticiones bloqueantes. Reservar dimensiones en elementos multimedia previene saltos de diseño (CLS), y mantener manejadores de eventos ligeros preserva una respuesta instantánea (INP)."
+        },
+        {
+          "heading": "Medición con datos de campo y presupuestos en CI",
+          "body": "Complementar auditorías sintéticas con métricas reales del percentil 75 captura dispositivos con CPU limitada o alta latencia celular. Fijar presupuestos máximos de kilobytes por ruta detiene regresiones antes de publicar."
+        }
+      ],
+      "publishedAt": "2026-08-08",
+      "readingTime": 9,
+      "authorId": "aut-05",
+      "categoryId": "cat-05",
+      "tagIds": ["tag-07", "tag-09", "tag-01", "tag-13"],
+      "seriesId": "ser-04",
+      "seriesOrder": 3,
+      "relatedIds": ["art-12", "art-13", "art-15"],
+      "status": "published"
+    },
+    {
+      "id": "art-15",
+      "slug": "balanceo-de-carga-l4-y-l7-con-nginx-y-haproxy",
+      "title": "Balanceo de carga L4 y L7 con Nginx y HAProxy: algoritmos, health checks y TLS",
+      "summary": "Diferencias arquitectónicas entre conmutación en capa de transporte y aplicación, drenado sin corte y protección contra backends degradados.",
+      "content": [
+        {
+          "heading": "Cuándo operar en capa 4 frente a capa 7",
+          "body": "El balanceo L4 reenvía flujos TCP sin inspeccionar cabeceras HTTP, logrando latencia mínima y preservando el canal TLS íntegro hasta el backend cuando es necesario. El balanceo L7, en cambio, termina TLS en el borde para enrutar por ruta URL, inyectar cabeceras de trazabilidad y aplicar compresión o límites de tasa."
+        },
+        {
+          "heading": "Algoritmos least_conn frente a round-robin",
+          "body": "Repartir peticiones en round-robin simple sobrecarga nodos lentos cuando las solicitudes varían mucho en duración. Elegir least_conn o Power of Two Choices (P2C) dirige el tráfico entrante hacia los servidores con menor cola activa y estabiliza los tiempos de respuesta bajo carga desigual."
+        },
+        {
+          "heading": "Health checks activos, pasivos y drenado limpio",
+          "body": "Un chequeo TCP pasivo confirma que el puerto escucha, pero solo un endpoint HTTP dedicado verifica conectividad real hacia dependencias críticas. Combinar comprobaciones activas con drenado de conexiones mantiene cero errores HTTP 502 durante despliegues."
+        }
+      ],
+      "publishedAt": "2026-08-29",
+      "readingTime": 10,
+      "authorId": "aut-01",
+      "categoryId": "cat-01",
+      "tagIds": ["tag-11", "tag-14", "tag-07"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-03", "art-14", "art-18"],
+      "status": "published"
+    },
+    {
+      "id": "art-16",
+      "slug": "despliegues-reproducibles-con-docker-compose-y-systemd",
+      "title": "Despliegues reproducibles en un solo nodo con Docker Compose y systemd",
+      "summary": "Cómo combinar la simplicidad operativa de Docker Compose con políticas de reinicio, redes internas aisladas y respaldos programados en systemd.",
+      "content": [
+        {
+          "heading": "Infraestructura proporcionada antes de adoptar orquestadores complejos",
+          "body": "Para múltiples sistemas internos o portales editoriales, un único servidor bien dimensionado con réplica externa supera en simplicidad operativa a un clúster distribuido de múltiples nodos. Docker Compose permite describir servicios, redes privadas y volúmenes en un único manifiesto legible."
+        },
+        {
+          "heading": "Fijar digests, healthchecks y dependencias ordenadas",
+          "body": "Referenciar etiquetas mutables como latest rompe la reproducibilidad entre despliegues y compilaciones. Fijar versiones exactas o digests SHA-256 junto a healthchecks explícitos y condition: service_healthy garantiza arranques ordenados de bases de datos y aplicaciones."
+        },
+        {
+          "heading": "Integración limpia con timers y unidades systemd",
+          "body": "Envolver la pila mediante una unidad systemd y programar tareas periódicas con systemd timers elimina cronjobs dispersos y centraliza la salida en journald. Los cambios se validan con docker compose config antes de reiniciar el servicio."
+        }
+      ],
+      "publishedAt": "2026-11-26",
+      "readingTime": 8,
+      "authorId": "aut-02",
+      "categoryId": "cat-02",
+      "tagIds": ["tag-04", "tag-02", "tag-12"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-06", "art-08", "art-11"],
+      "status": "draft"
+    },
+    {
+      "id": "art-17",
+      "slug": "transacciones-aislamiento-y-prevencion-de-deadlocks-en-sql",
+      "title": "Transacciones SQL, niveles de aislamiento y prevención de deadlocks en producción",
+      "summary": "Cómo evitar bloqueos cruzados, transacciones largas y condiciones de carrera ordenando accesos y eligiendo el nivel de aislamiento correcto.",
+      "content": [
+        {
+          "heading": "Anatomía de un deadlock entre dos transacciones",
+          "body": "Un deadlock ocurre cuando la transacción A bloquea la fila X y solicita Y mientras la transacción B ya bloquea Y y solicita X. Aunque el motor detecta el ciclo y aborta una transacción para liberar la espera, las aplicaciones sin reintento idempotente devuelven errores evitables al usuario."
+        },
+        {
+          "heading": "Orden canónico de bloqueo y transacciones cortas",
+          "body": "Adquirir bloqueos siempre en un orden determinista —por ejemplo, ordenando identificadores de menor a mayor antes de ejecutar SELECT ... FOR UPDATE— elimina de raíz la espera circular. Igualmente, mantener llamadas a APIs externas fuera de la transacción SQL evita retener filas durante segundos."
+        },
+        {
+          "heading": "Elegir entre Read Committed, Repeatable Read y Serializable",
+          "body": "Mientras Read Committed basta para lecturas y escrituras simples sobre registros independientes, las operaciones contables o de inventario con invariantes cruzadas requieren Repeatable Read o Serializable. Configurar lock_timeout y statement_timeout protege todo el clúster frente a bloqueos descontrolados."
+        }
+      ],
+      "publishedAt": "2026-09-17",
+      "readingTime": 11,
+      "authorId": "aut-03",
+      "categoryId": "cat-03",
+      "tagIds": ["tag-03", "tag-07", "tag-05"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-09", "art-10", "art-13"],
+      "status": "published"
+    },
+    {
+      "id": "art-18",
+      "slug": "arquitectura-zero-trust-mtls-e-identidad-de-servicios",
+      "title": "Arquitectura Zero-Trust: mTLS, identidad criptográfica y microsegmentación",
+      "summary": "Principios prácticos para dejar atrás redes planas confiables y autenticar cada comunicación servicio a servicio mediante certificados mutuos.",
+      "content": [
+        {
+          "heading": "Superar la seguridad perimetral tradicional",
+          "body": "Confiar automáticamente en cualquier paquete originado dentro de una subred privada permite el movimiento lateral apenas un servicio expuesto sufre una intrusión. El enfoque Zero-Trust verifica identidad, autorización y estado del canal en cada petición interna y externa."
+        },
+        {
+          "heading": "TLS mutuo (mTLS) e identidades SPIFFE",
+          "body": "En TLS convencional solo el cliente autentica al servidor; con mTLS ambos extremos presentan certificados X.509 firmados por una autoridad interna de corta duración. Usar identidades estandarizadas basadas en carga de trabajo evita atar políticas de confianza a direcciones IP efímeras."
+        },
+        {
+          "heading": "Segmentación gradual sin paralizar la operación",
+          "body": "Implementar políticas restrictivas de golpe suele romper dependencias heredadas no documentadas. Empezar registrando flujos permitidos en modo auditoría, aplicar reglas por servicio crítico y rotar certificados de forma automática consolida el cambio con seguridad."
+        }
+      ],
+      "publishedAt": "2026-10-05",
+      "readingTime": 11,
+      "authorId": "aut-04",
+      "categoryId": "cat-04",
+      "tagIds": ["tag-10", "tag-14", "tag-11"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-19", "art-15", "art-01"],
+      "status": "published"
+    },
+    {
+      "id": "art-19",
+      "slug": "hardening-de-servidores-linux-ssh-nftables-y-auditd",
+      "title": "Hardening de servidores Linux: SSH estricto, firewall con nftables y auditd",
+      "summary": "Lista práctica y verificable de medidas defensivas para reducir la superficie de exposición de nodos Linux recién aprovisionados.",
+      "content": [
+        {
+          "heading": "Acceso remoto endurecido sobre OpenSSH",
+          "body": "Deshabilitar autenticación por contraseña, prohibir inicio directo como root mediante PermitRootLogin no y exigir llaves Ed25519 o certificados SSH bloquea la enorme mayoría de ataques automatizados. Limitar grupos autorizados con AllowGroups y aplicar intervalos cortos de sesión inactiva cierra accesos olvidados."
+        },
+        {
+          "heading": "Política por defecto de rechazo en nftables",
+          "body": "Configurar cadenas de entrada en nftables con policy drop y habilitar únicamente puertos indispensables por interfaz o subred administrativa simplifica la auditoría frente a reglas heredadas de iptables. Añadir límites de tasa en conexiones nuevas mitiga escaneos y saturación."
+        },
+        {
+          "heading": "Auditoría de eventos críticos con auditd y parches desatendidos",
+          "body": "Vigilar cambios en /etc/passwd, /etc/sudoers y ejecuciones privilegiadas con reglas de auditd deja evidencia inmutable ante accesos anómalos. Complementar con actualizaciones de seguridad automatizadas y reinicios coordinados mantiene cerrada la ventana de exposición ante CVEs."
+        }
+      ],
+      "publishedAt": "2026-10-24",
+      "readingTime": 10,
+      "authorId": "aut-04",
+      "categoryId": "cat-04",
+      "tagIds": ["tag-06", "tag-02", "tag-10"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-18", "art-06", "art-20"],
+      "status": "published"
+    },
+    {
+      "id": "art-20",
+      "slug": "seguridad-en-apis-rest-oauth2-rate-limiting-y-headers",
+      "title": "Seguridad defensiva en APIs REST: tokens acotados, rate limiting y cabeceras HTTP",
+      "summary": "Controles fundamentales contra abuso automatizado, escalación de privilegios por objeto (BOLA) y fugas de contexto en APIs modernas.",
+      "content": [
+        {
+          "heading": "Validación de autorización a nivel de recurso (BOLA)",
+          "body": "Comprobar únicamente que un JWT sea válido no impide que un usuario autenticado consulte el identificador de otro inquilino. Cada controlador debe verificar pertenencia y alcance explícito sobre el recurso solicitado antes de devolver o modificar datos."
+        },
+        {
+          "heading": "Límites de tasa por identidad y protección contra abuso",
+          "body": "Aplicar algoritmos de token bucket en el gateway diferenciando rutas anónimas de clientes autenticados frena extracción masiva y ataques de fuerza bruta. Devolver cabeceras estándar Retry-After facilita a clientes legítimos retroceder de forma ordenada."
+        },
+        {
+          "heading": "Cabeceras defensivas y validación estricta de entrada",
+          "body": "Rechazar cargas inesperadas mediante esquemas estrictos y establecer Strict-Transport-Security, X-Content-Type-Options y Content-Security-Policy fortalece la capa HTTP frente a inyecciones. Evitar devolver trazas de pila o versiones internas en errores 500 impide revelar detalles de la infraestructura."
+        }
+      ],
+      "publishedAt": "2025-10-14",
+      "readingTime": 9,
+      "authorId": "aut-04",
+      "categoryId": "cat-04",
+      "tagIds": ["tag-05", "tag-06", "tag-14"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-18", "art-19", "art-13"],
+      "status": "archived"
+    },
+    {
+      "id": "art-21",
+      "slug": "gestion-de-certificados-tls-y-rotacion-automatizada-acme",
+      "title": "Gestión de certificados TLS y rotación automatizada con ACME sin interrupciones",
+      "summary": "Buenas prácticas para emitir, renovar y supervisar cadenas TLS modernas con TLS 1.3, validación DNS-01 y alertas previas al vencimiento.",
+      "content": [
+        {
+          "heading": "Por qué la renovación manual siempre falla a largo plazo",
+          "body": "Con plazos de validez de certificados públicos cada vez más cortos, depender de recordatorios de calendario garantiza caídas evitables en fines de semana. Automatizar emisión y recarga sin corte mediante clientes ACME transforma el ciclo TLS en una tarea invisible."
+        },
+        {
+          "heading": "Desafíos HTTP-01 frente a DNS-01 en redes privadas",
+          "body": "Cuando los servicios no exponen el puerto 80 hacia Internet o requieren certificados comodín (*.interno.ejemplo), el desafío DNS-01 mediante registros TXT temporales a través de la API del proveedor DNS ofrece una alternativa limpia y segura sin abrir puertos adicionales."
+        },
+        {
+          "heading": "Suites TLS 1.3, OCSP stapling y monitoreo sintético",
+          "body": "Habilitar TLS 1.3 junto a cifrados AEAD modernos reduce un viaje de ida y vuelta en el handshake y refuerza el secreto hacia adelante. Supervisar la fecha real de expiración que presenta cada endpoint público detecta a tiempo fallos silenciosos de recarga en Nginx o balanceadores."
+        }
+      ],
+      "publishedAt": "2025-11-18",
+      "readingTime": 8,
+      "authorId": "aut-04",
+      "categoryId": "cat-04",
+      "tagIds": ["tag-14", "tag-12", "tag-06"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-18", "art-15", "art-19"],
+      "status": "archived"
+    },
+    {
+      "id": "art-22",
+      "slug": "sistemas-de-diseno-con-tailwind-v4-y-tokens-css-nativos",
+      "title": "Sistemas de diseño editoriales con Tailwind CSS v4 y tokens nativos en CSS",
+      "summary": "Cómo construir interfaces sobrias y consistentes definiendo paletas, escalas tipográficas y componentes reutilizables directamente con @theme.",
+      "content": [
+        {
+          "heading": "Configuración CSS-first sin archivos JavaScript heredados",
+          "body": "Tailwind CSS v4 reemplaza configuraciones extensas en JavaScript por un único punto de entrada CSS mediante @import 'tailwindcss' y bloques @theme. Cada color o familia tipográfica declarada se convierte al instante en una variable CSS estándar y en utilidades tipadas listas para producción."
+        },
+        {
+          "heading": "Paletas oscuras de alto contraste para lectura técnica",
+          "body": "Un fondo grafito profundo con superficies escalonadas, bordes sutiles y un único color de acento cálido reduce el deslumbramiento durante sesiones prolongadas frente a código y documentación. Separar jerarquía con serif para títulos, sans para interfaz y mono para metadatos ordena la lectura sin ruido visual."
+        },
+        {
+          "heading": "Compilación rápida con Vite y detección automática",
+          "body": "Al integrarse mediante @tailwindcss/vite, el motor detecta clases utilizadas en plantillas Astro y TypeScript generando hojas de estilo mínimas en milisegundos. Evitar clases construidas dinámicamente garantiza que cada token necesario quede compilado en el bundle final."
+        }
+      ],
+      "publishedAt": "2026-11-29",
+      "readingTime": 7,
+      "authorId": "aut-05",
+      "categoryId": "cat-05",
+      "tagIds": ["tag-09", "tag-08", "tag-07"],
+      "seriesId": null,
+      "seriesOrder": null,
+      "relatedIds": ["art-12", "art-13"],
+      "status": "draft"
+    }
+  ]
+}

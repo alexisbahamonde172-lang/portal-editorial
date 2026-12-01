@@ -1,0 +1,94 @@
+---
+import type { CatalogStats } from '../lib/catalog';
+import { STATUS_META } from '../lib/editorial';
+
+export interface Props {
+  stats: CatalogStats;
+}
+
+const { stats } = Astro.props;
+
+const metrics = [
+  {
+    status: '',
+    label: 'Total',
+    count: stats.totalArticles,
+    dotClass: 'bg-ink-muted',
+    textClass: 'text-ink',
+  },
+  {
+    status: 'published',
+    label: STATUS_META.published.pluralLabel,
+    count: stats.byStatus.published,
+    dotClass: STATUS_META.published.dotClass,
+    textClass: STATUS_META.published.metricTextClass,
+  },
+  {
+    status: 'review',
+    label: STATUS_META.review.pluralLabel,
+    count: stats.byStatus.review,
+    dotClass: STATUS_META.review.dotClass,
+    textClass: STATUS_META.review.metricTextClass,
+  },
+  {
+    status: 'draft',
+    label: STATUS_META.draft.pluralLabel,
+    count: stats.byStatus.draft,
+    dotClass: STATUS_META.draft.dotClass,
+    textClass: STATUS_META.draft.metricTextClass,
+  },
+  {
+    status: 'archived',
+    label: STATUS_META.archived.pluralLabel,
+    count: stats.byStatus.archived,
+    dotClass: STATUS_META.archived.dotClass,
+    textClass: STATUS_META.archived.metricTextClass,
+  },
+] as const;
+---
+
+<section
+  aria-label="Métricas editoriales"
+  class="mb-6 hidden rounded-lg border border-accent/30 bg-surface p-4 group-data-[mode=editorial]/explorer:block"
+>
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <p class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+      Panel editorial
+    </p>
+    <p class="font-mono text-[11px] text-ink-subtle">
+      Vista administrativa · Haz clic en un estado para filtrar
+    </p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+    {
+      metrics.map((metric) => {
+        const isDefault = metric.status === '';
+        return (
+          <button
+            type="button"
+            data-metric-status={metric.status}
+            aria-pressed={isDefault ? 'true' : 'false'}
+            class:list={[
+              'flex flex-col items-start rounded-md border px-3.5 py-2.5 text-left transition-colors cursor-pointer',
+              isDefault
+                ? 'border-accent/60 bg-surface-elevated'
+                : 'border-border bg-canvas/50 hover:border-ink-subtle hover:bg-surface-elevated/60',
+            ]}
+          >
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+              <span class:list={['h-1.5 w-1.5 rounded-full', metric.dotClass]} aria-hidden="true" />
+              {metric.label}
+            </span>
+            <span
+              data-metric-count={metric.status}
+              class:list={['mt-1 font-serif text-2xl font-medium tracking-tight', metric.textClass]}
+            >
+              {metric.count}
+            </span>
+          </button>
+        );
+      })
+    }
+  </div>
+</section>

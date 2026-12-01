@@ -1,0 +1,43 @@
+---
+import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+
+const currentYear = new Date().getFullYear();
+const footerLinks = [
+  ...NAV_ITEMS,
+  { label: 'Artículos', href: '/articulos' },
+];
+---
+
+<footer class="border-t border-border bg-canvas">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between"
+  >
+    <div class="max-w-md space-y-2">
+      <p class="font-serif text-lg font-medium tracking-tight text-ink">
+        {SITE_CONFIG.name}
+      </p>
+      <p class="text-sm leading-relaxed text-ink-muted">
+        {SITE_CONFIG.tagline}
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-4 md:items-end">
+      <nav aria-label="Navegación del pie de página" class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          footerLinks.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm text-ink-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <p class="font-mono text-xs tracking-wide text-ink-subtle">
+        &copy; {currentYear} {SITE_CONFIG.name}
+      </p>
+    </div>
+  </div>
+</footer>
