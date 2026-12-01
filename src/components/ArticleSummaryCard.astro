@@ -1,6 +1,6 @@
 ---
 import type { EnrichedArticle } from '../lib/catalog';
-import { formatEditorialDate } from '../lib/navigation';
+import { formatEditorialDate, withBase } from '../lib/navigation';
 import StatusBadge from './StatusBadge.astro';
 
 export interface Props {
@@ -18,7 +18,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
   <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <a
-        href={`/?cat=${article.category.slug}`}
+        href={withBase(`/?cat=${article.category.slug}`)}
         class="inline-flex items-center gap-2 rounded-full border border-border bg-canvas/60 px-2.5 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
       >
         <span
@@ -31,7 +31,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
 
       <StatusBadge
         status={article.status}
-        href={`/?mode=editorial&status=${article.status}`}
+        href={withBase(`/?mode=editorial&status=${article.status}`)}
       />
     </div>
 
@@ -50,7 +50,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
     {
       article.series && (
         <a
-          href={`/series/${article.series.id}`}
+          href={withBase(`/series/${article.series.id}`)}
           class="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide text-accent transition-colors hover:text-accent-hover"
         >
           <span>Parte {article.seriesOrder}</span>
@@ -63,7 +63,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
     <div class="space-y-2.5">
       <h3 class="font-serif text-xl font-medium leading-snug tracking-tight text-ink break-words sm:text-2xl">
         <a
-          href={`/articulos/${article.slug}`}
+          href={withBase(`/articulos/${article.slug}`)}
           class="transition-colors hover:text-accent"
         >
           {article.title}
@@ -79,7 +79,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
       {
         article.tags.map((tag) => (
           <a
-            href={`/?tag=${tag.slug}`}
+            href={withBase(`/?tag=${tag.slug}`)}
             class="inline-flex items-center rounded border border-border-subtle bg-canvas/45 px-2 py-0.5 font-mono text-[11px] text-ink-subtle transition-colors hover:border-border hover:text-ink-muted"
           >
             #{tag.label}
@@ -93,7 +93,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
     {
       showAuthor ? (
         <a
-          href={`/autores/${article.author.id}`}
+          href={withBase(`/autores/${article.author.id}`)}
           class="group/author flex min-w-0 items-center gap-2.5 transition-colors"
         >
           <span
@@ -112,7 +112,7 @@ const { article, relationReasons = [], showAuthor = true } = Astro.props;
         </a>
       ) : (
         <span class="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
-          <a href={`/articulos/${article.slug}`} class="transition-colors hover:text-accent">
+          <a href={withBase(`/articulos/${article.slug}`)} class="transition-colors hover:text-accent">
             Leer artículo &rarr;
           </a>
         </span>

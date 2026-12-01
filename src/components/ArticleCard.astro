@@ -1,7 +1,7 @@
 ---
 import type { EnrichedArticle } from '../lib/catalog';
 import { STATUS_META, normalizeSearchText } from '../lib/editorial';
-import { formatEditorialDate } from '../lib/navigation';
+import { formatEditorialDate, withBase } from '../lib/navigation';
 
 export interface Props {
   article: EnrichedArticle;
@@ -41,7 +41,7 @@ const searchText = normalizeSearchText(
   <div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <a
-        href={`/?cat=${article.category.slug}`}
+        href={withBase(`/?cat=${article.category.slug}`)}
         data-quick-category={article.category.slug}
         class="inline-flex items-center gap-2 rounded-full border border-border bg-canvas/60 px-2.5 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
       >
@@ -67,7 +67,7 @@ const searchText = normalizeSearchText(
     {
       article.series && (
         <a
-          href={`/?series=${article.series.slug}`}
+          href={withBase(`/?series=${article.series.slug}`)}
           data-quick-series={article.series.slug}
           class="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wide text-accent transition-colors hover:text-accent-hover"
         >
@@ -81,7 +81,7 @@ const searchText = normalizeSearchText(
     <div class="space-y-2.5">
       <h2 class="font-serif text-2xl font-medium leading-snug tracking-tight text-ink break-words">
         <a
-          href={`/articulos/${article.slug}`}
+          href={withBase(`/articulos/${article.slug}`)}
           class="transition-colors hover:text-accent"
         >
           {article.title}
@@ -97,7 +97,7 @@ const searchText = normalizeSearchText(
       {
         article.tags.map((tag) => (
           <a
-            href={`/?tag=${tag.slug}`}
+            href={withBase(`/?tag=${tag.slug}`)}
             data-quick-tag={tag.slug}
             class="inline-flex items-center rounded border border-border-subtle bg-canvas/45 px-2 py-0.5 font-mono text-[11px] text-ink-subtle transition-colors hover:border-border hover:text-ink-muted"
           >
@@ -110,7 +110,7 @@ const searchText = normalizeSearchText(
 
   <footer class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
     <a
-      href={`/autores/${article.author.id}`}
+      href={withBase(`/autores/${article.author.id}`)}
       class="group/author flex min-w-0 items-center gap-2.5 transition-colors"
     >
       <span

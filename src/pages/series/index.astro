@@ -7,6 +7,7 @@ import {
   type Author,
 } from '../../lib/catalog';
 import { STATUS_META, countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+import { withBase } from '../../lib/navigation';
 
 const seriesList = getAllSeries().map((series) => {
   const parts = getArticlesBySeries(series.id);
@@ -70,7 +71,7 @@ const combinedMinutes = seriesList.reduce((sum, entry) => sum + entry.totalReadi
 
               <div class="space-y-2">
                 <h2 class="font-serif text-2xl font-medium leading-snug tracking-tight text-ink">
-                  <a href={`/series/${series.id}`} class="transition-colors hover:text-accent">
+                  <a href={withBase(`/series/${series.id}`)} class="transition-colors hover:text-accent">
                     {series.title}
                   </a>
                 </h2>
@@ -85,7 +86,7 @@ const combinedMinutes = seriesList.reduce((sum, entry) => sum + entry.totalReadi
                   return (
                     <li>
                       <a
-                        href={`/articulos/${part.slug}`}
+                        href={withBase(`/articulos/${part.slug}`)}
                         class="group/part flex items-center justify-between gap-3 rounded px-2 py-1.5 text-xs transition-colors hover:bg-canvas/70"
                       >
                         <span class="flex min-w-0 items-center gap-2.5">
@@ -126,13 +127,13 @@ const combinedMinutes = seriesList.reduce((sum, entry) => sum + entry.totalReadi
 
               <div class="flex items-center gap-4">
                 <a
-                  href={`/?series=${series.slug}`}
+                  href={withBase(`/?series=${series.slug}`)}
                   class="text-ink-muted transition-colors hover:text-ink"
                 >
                   Filtrar en portada
                 </a>
                 <a
-                  href={`/series/${series.id}`}
+                  href={withBase(`/series/${series.id}`)}
                   class="text-accent transition-colors hover:text-accent-hover"
                 >
                   Ver ruta de lectura &rarr;

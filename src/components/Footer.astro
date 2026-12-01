@@ -1,10 +1,11 @@
 ---
 import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
+import { withBase } from '../lib/navigation';
 
 const currentYear = new Date().getFullYear();
 const footerLinks = [
   ...NAV_ITEMS,
-  { label: 'Artículos', href: '/articulos' },
+  { label: 'Artículos', href: withBase('/articulos') },
 ];
 ---
 

@@ -9,7 +9,7 @@ import {
   type Series,
 } from '../../lib/catalog';
 import { countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
-import { formatEditorialDate } from '../../lib/navigation';
+import { formatEditorialDate, withBase } from '../../lib/navigation';
 
 export interface Props {
   series: Series;
@@ -35,9 +35,9 @@ const firstPart = parts[0] ?? null;
 <Layout title={series.title} description={series.description}>
   <section class="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
     <nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-subtle">
-      <a href="/" class="transition-colors hover:text-ink">Inicio</a>
+      <a href={withBase('/')} class="transition-colors hover:text-ink">Inicio</a>
       <span aria-hidden="true">/</span>
-      <a href="/series" class="transition-colors hover:text-ink">Series</a>
+      <a href={withBase('/series')} class="transition-colors hover:text-ink">Series</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink-muted">{series.title}</span>
     </nav>
@@ -85,7 +85,7 @@ const firstPart = parts[0] ?? null;
         {
           firstPart && (
             <a
-              href={`/articulos/${firstPart.slug}`}
+              href={withBase(`/articulos/${firstPart.slug}`)}
               class="inline-flex items-center rounded-md border border-accent/60 bg-surface-elevated px-4 py-2 font-mono text-xs font-medium text-accent transition-colors hover:border-accent hover:text-accent-hover"
             >
               Comenzar Parte 1 &rarr;
@@ -93,7 +93,7 @@ const firstPart = parts[0] ?? null;
           )
         }
         <a
-          href={`/?series=${series.slug}`}
+          href={withBase(`/?series=${series.slug}`)}
           class="inline-flex items-center rounded-md border border-border bg-canvas/60 px-4 py-2 font-mono text-xs text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
         >
           Explorar en el catálogo
@@ -130,13 +130,13 @@ const firstPart = parts[0] ?? null;
                     </span>
                     <StatusBadge
                       status={part.status}
-                      href={`/?mode=editorial&status=${part.status}`}
+                      href={withBase(`/?mode=editorial&status=${part.status}`)}
                     />
                   </div>
 
                   <div class="flex items-center gap-2">
                     <a
-                      href={`/?cat=${part.category.slug}`}
+                      href={withBase(`/?cat=${part.category.slug}`)}
                       class="inline-flex items-center gap-1.5 rounded-full border border-border bg-canvas/60 px-2.5 py-0.5 text-xs text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
                     >
                       <span
@@ -151,7 +151,7 @@ const firstPart = parts[0] ?? null;
                 </div>
 
                 <h3 class="mt-3 font-serif text-2xl font-medium leading-snug tracking-tight text-ink">
-                  <a href={`/articulos/${part.slug}`} class="transition-colors hover:text-accent">
+                  <a href={withBase(`/articulos/${part.slug}`)} class="transition-colors hover:text-accent">
                     {part.title}
                   </a>
                 </h3>
@@ -163,7 +163,7 @@ const firstPart = parts[0] ?? null;
                 <div class="mt-4 flex flex-wrap gap-1.5">
                   {part.tags.map((tag) => (
                     <a
-                      href={`/?tag=${tag.slug}`}
+                      href={withBase(`/?tag=${tag.slug}`)}
                       class="inline-flex items-center rounded border border-border-subtle bg-canvas/45 px-2 py-0.5 font-mono text-[11px] text-ink-subtle transition-colors hover:border-border hover:text-ink-muted"
                     >
                       #{tag.label}
@@ -174,7 +174,7 @@ const firstPart = parts[0] ?? null;
                 <footer class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
                   <div class="flex flex-wrap items-center gap-3 text-xs">
                     <a
-                      href={`/autores/${part.author.id}`}
+                      href={withBase(`/autores/${part.author.id}`)}
                       class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-accent"
                     >
                       <span
@@ -193,7 +193,7 @@ const firstPart = parts[0] ?? null;
                   </div>
 
                   <a
-                    href={`/articulos/${part.slug}`}
+                    href={withBase(`/articulos/${part.slug}`)}
                     class="font-mono text-xs text-accent transition-transform group-hover:translate-x-0.5"
                   >
                     Leer entrega &rarr;

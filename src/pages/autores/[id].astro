@@ -9,6 +9,7 @@ import {
   type EnrichedArticle,
 } from '../../lib/catalog';
 import { STATUS_META, countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+import { withBase } from '../../lib/navigation';
 
 export interface Props {
   author: Author;
@@ -37,7 +38,7 @@ const statusCards = [
     count: authorArticles.length,
     dotClass: 'bg-ink-muted',
     textClass: 'text-ink',
-    href: `/?mode=editorial&q=${authorQuery}`,
+    href: withBase(`/?mode=editorial&q=${authorQuery}`),
   },
   {
     key: 'published',
@@ -45,7 +46,7 @@ const statusCards = [
     count: statusCounts.published,
     dotClass: STATUS_META.published.dotClass,
     textClass: STATUS_META.published.metricTextClass,
-    href: `/?mode=editorial&status=published&q=${authorQuery}`,
+    href: withBase(`/?mode=editorial&status=published&q=${authorQuery}`),
   },
   {
     key: 'review',
@@ -53,7 +54,7 @@ const statusCards = [
     count: statusCounts.review,
     dotClass: STATUS_META.review.dotClass,
     textClass: STATUS_META.review.metricTextClass,
-    href: `/?mode=editorial&status=review&q=${authorQuery}`,
+    href: withBase(`/?mode=editorial&status=review&q=${authorQuery}`),
   },
   {
     key: 'draft',
@@ -61,7 +62,7 @@ const statusCards = [
     count: statusCounts.draft,
     dotClass: STATUS_META.draft.dotClass,
     textClass: STATUS_META.draft.metricTextClass,
-    href: `/?mode=editorial&status=draft&q=${authorQuery}`,
+    href: withBase(`/?mode=editorial&status=draft&q=${authorQuery}`),
   },
   {
     key: 'archived',
@@ -69,7 +70,7 @@ const statusCards = [
     count: statusCounts.archived,
     dotClass: STATUS_META.archived.dotClass,
     textClass: STATUS_META.archived.metricTextClass,
-    href: `/?mode=editorial&status=archived&q=${authorQuery}`,
+    href: withBase(`/?mode=editorial&status=archived&q=${authorQuery}`),
   },
 ] as const;
 ---
@@ -80,9 +81,9 @@ const statusCards = [
 >
   <section class="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
     <nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-subtle">
-      <a href="/" class="transition-colors hover:text-ink">Inicio</a>
+      <a href={withBase('/')} class="transition-colors hover:text-ink">Inicio</a>
       <span aria-hidden="true">/</span>
-      <a href="/autores" class="transition-colors hover:text-ink">Autores</a>
+      <a href={withBase('/autores')} class="transition-colors hover:text-ink">Autores</a>
       <span aria-hidden="true">/</span>
       <span class="text-ink-muted">{author.name}</span>
     </nav>
@@ -121,7 +122,7 @@ const statusCards = [
               {totalReadingTime} min de lectura acumulada
             </span>
             <a
-              href={`/?q=${authorQuery}`}
+              href={withBase(`/?q=${authorQuery}`)}
               class="text-accent transition-colors hover:text-accent-hover"
             >
               Filtrar en el catálogo &rarr;

@@ -1,6 +1,6 @@
 ---
 import { NAV_ITEMS, SITE_CONFIG } from '../data/site';
-import { isActivePath } from '../lib/navigation';
+import { isActivePath, withBase } from '../lib/navigation';
 
 export interface Props {
   showViewModeToggle?: boolean;
@@ -18,7 +18,7 @@ const viewModes = [
 <header class="sticky top-0 z-40 border-b border-border bg-canvas/85 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
     <a
-      href="/"
+      href={withBase('/')}
       class="group inline-flex shrink-0 items-center gap-3 text-ink transition-colors hover:text-accent-hover"
     >
       <span

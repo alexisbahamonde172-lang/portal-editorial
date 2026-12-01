@@ -69,6 +69,7 @@ const stats = getCatalogStats();
 
 <script>
   import { normalizeSearchText, type SortOption, type ViewMode } from '../lib/editorial';
+  import { withBase } from '../lib/navigation';
 
   interface FilterState {
     mode: ViewMode;
@@ -255,7 +256,8 @@ const stats = getCatalogStats();
       if (state.sort !== 'recent') params.set('sort', state.sort);
 
       const query = params.toString();
-      const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+      const basePath = withBase('/');
+      const nextUrl = query ? `${basePath}?${query}` : basePath;
       const currentUrl = `${window.location.pathname}${window.location.search}`;
       if (nextUrl !== currentUrl) {
         window.history.replaceState(null, '', nextUrl);

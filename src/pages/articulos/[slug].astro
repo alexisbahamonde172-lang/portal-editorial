@@ -9,7 +9,7 @@ import {
   type EnrichedArticle,
 } from '../../lib/catalog';
 import { STATUS_META, getRelationReasons } from '../../lib/editorial';
-import { formatEditorialDate } from '../../lib/navigation';
+import { formatEditorialDate, withBase } from '../../lib/navigation';
 
 export interface RelatedItem {
   article: EnrichedArticle;
@@ -58,9 +58,9 @@ const statusMeta = STATUS_META[article.status];
 <Layout title={article.title} description={article.summary} ogType="article">
   <article class="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
     <nav aria-label="Ruta de navegación" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-subtle">
-      <a href="/" class="transition-colors hover:text-ink">Inicio</a>
+      <a href={withBase('/')} class="transition-colors hover:text-ink">Inicio</a>
       <span aria-hidden="true">/</span>
-      <a href={`/?cat=${article.category.slug}`} class="transition-colors hover:text-ink">
+      <a href={withBase(`/?cat=${article.category.slug}`)} class="transition-colors hover:text-ink">
         {article.category.name}
       </a>
       <span aria-hidden="true">/</span>
@@ -71,11 +71,11 @@ const statusMeta = STATUS_META[article.status];
       <div class="flex flex-wrap items-center gap-2.5">
         <StatusBadge
           status={article.status}
-          href={`/?mode=editorial&status=${article.status}`}
+          href={withBase(`/?mode=editorial&status=${article.status}`)}
         />
 
         <a
-          href={`/?cat=${article.category.slug}`}
+          href={withBase(`/?cat=${article.category.slug}`)}
           class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-0.5 text-xs font-medium text-ink-muted transition-colors hover:border-ink-subtle hover:text-ink"
         >
           <span
@@ -95,7 +95,7 @@ const statusMeta = STATUS_META[article.status];
               <strong class="font-medium text-ink">{statusMeta.label}</strong> dentro del flujo editorial.
             </span>
             <a
-              href={`/?mode=editorial&status=${article.status}`}
+              href={withBase(`/?mode=editorial&status=${article.status}`)}
               class="font-mono text-[11px] text-accent transition-colors hover:text-accent-hover"
             >
               Ver estado en portada &rarr;
@@ -114,7 +114,7 @@ const statusMeta = STATUS_META[article.status];
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
         <a
-          href={`/autores/${article.author.id}`}
+          href={withBase(`/autores/${article.author.id}`)}
           class="group/author inline-flex items-center gap-3 transition-colors"
         >
           <span
@@ -151,7 +151,7 @@ const statusMeta = STATUS_META[article.status];
               Serie · Parte {nav.currentOrder} de {nav.totalParts}
             </p>
             <a
-              href={`/series/${nav.series.id}`}
+              href={withBase(`/series/${nav.series.id}`)}
               class="font-mono text-xs text-ink-muted transition-colors hover:text-accent"
             >
               Ver serie completa &rarr;
@@ -159,7 +159,7 @@ const statusMeta = STATUS_META[article.status];
           </div>
 
           <h2 class="mt-2 font-serif text-xl font-medium tracking-tight text-ink sm:text-2xl">
-            <a href={`/series/${nav.series.id}`} class="transition-colors hover:text-accent">
+            <a href={withBase(`/series/${nav.series.id}`)} class="transition-colors hover:text-accent">
               {nav.series.title}
             </a>
           </h2>
@@ -173,7 +173,7 @@ const statusMeta = STATUS_META[article.status];
               const isCurrent = part.id === article.id;
               return (
                 <a
-                  href={`/articulos/${part.slug}`}
+                  href={withBase(`/articulos/${part.slug}`)}
                   aria-current={isCurrent ? 'page' : undefined}
                   title={`Parte ${part.seriesOrder}: ${part.title}`}
                   class:list={[
@@ -192,7 +192,7 @@ const statusMeta = STATUS_META[article.status];
           <div class="mt-4 grid grid-cols-1 gap-3 border-t border-border-subtle pt-4 sm:grid-cols-2">
             {nav.previous ? (
               <a
-                href={`/articulos/${nav.previous.slug}`}
+                href={withBase(`/articulos/${nav.previous.slug}`)}
                 class="group min-w-0 rounded-md border border-border bg-canvas/50 p-3.5 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
               >
                 <span class="block font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
@@ -213,7 +213,7 @@ const statusMeta = STATUS_META[article.status];
 
             {nav.next ? (
               <a
-                href={`/articulos/${nav.next.slug}`}
+                href={withBase(`/articulos/${nav.next.slug}`)}
                 class="group min-w-0 rounded-md border border-border bg-canvas/50 p-3.5 text-left transition-colors hover:border-accent/50 hover:bg-surface-elevated sm:text-right"
               >
                 <span class="block font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
@@ -264,7 +264,7 @@ const statusMeta = STATUS_META[article.status];
         >
           {nav.previous ? (
             <a
-              href={`/articulos/${nav.previous.slug}`}
+              href={withBase(`/articulos/${nav.previous.slug}`)}
               class="group rounded-md border border-border bg-surface p-4 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
             >
               <span class="block font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
@@ -280,7 +280,7 @@ const statusMeta = STATUS_META[article.status];
 
           {nav.next && (
             <a
-              href={`/articulos/${nav.next.slug}`}
+              href={withBase(`/articulos/${nav.next.slug}`)}
               class="group rounded-md border border-border bg-surface p-4 text-left transition-colors hover:border-accent/50 hover:bg-surface-elevated sm:text-right"
             >
               <span class="block font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
@@ -303,7 +303,7 @@ const statusMeta = STATUS_META[article.status];
         {
           article.tags.map((tag) => (
             <a
-              href={`/?tag=${tag.slug}`}
+              href={withBase(`/?tag=${tag.slug}`)}
               class="inline-flex items-center rounded border border-border bg-surface px-3 py-1 font-mono text-xs text-ink-muted transition-colors hover:border-accent/50 hover:text-ink"
             >
               #{tag.label}
@@ -315,7 +315,7 @@ const statusMeta = STATUS_META[article.status];
 
     <section aria-label="Sobre el autor" class="mx-auto mt-8 max-w-3xl">
       <a
-        href={`/autores/${article.author.id}`}
+        href={withBase(`/autores/${article.author.id}`)}
         class="group block rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
       >
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -372,7 +372,7 @@ const statusMeta = STATUS_META[article.status];
             </div>
 
             <a
-              href="/"
+              href={withBase('/')}
               class="font-mono text-xs text-ink-muted transition-colors hover:text-accent"
             >
               Explorar todo el catálogo &rarr;

@@ -1,3 +1,5 @@
+import { withBase } from '../lib/navigation';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -21,7 +23,7 @@ export const SITE_CONFIG: SiteConfig = {
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Series', href: '/series' },
-  { label: 'Autores', href: '/autores' },
+  { label: 'Inicio', href: withBase('/') },
+  { label: 'Series', href: withBase('/series') },
+  { label: 'Autores', href: withBase('/autores') },
 ];

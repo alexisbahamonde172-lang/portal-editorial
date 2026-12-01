@@ -7,6 +7,7 @@ import {
   getEnrichedArticle,
   type EnrichedArticle,
 } from '../../lib/catalog';
+import { withBase } from '../../lib/navigation';
 
 const articles = getAllArticles()
   .map((article) => getEnrichedArticle(article.slug))
@@ -39,7 +40,7 @@ const stats = getCatalogStats();
       </div>
 
       <a
-        href="/"
+        href={withBase('/')}
         class="inline-flex shrink-0 items-center rounded-md border border-accent/50 bg-surface px-4 py-2 font-mono text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-surface-elevated"
       >
         Abrir explorador interactivo &rarr;

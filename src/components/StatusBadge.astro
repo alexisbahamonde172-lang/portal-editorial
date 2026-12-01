@@ -1,6 +1,7 @@
 ---
 import type { ArticleStatus } from '../lib/catalog';
 import { STATUS_META } from '../lib/editorial';
+import { withBase } from '../lib/navigation';
 
 export interface Props {
   status: ArticleStatus;
@@ -9,15 +10,16 @@ export interface Props {
 }
 
 const { status, href, class: className = '' } = Astro.props;
+const resolvedHref = href ? withBase(href) : undefined;
 const meta = STATUS_META[status];
 const baseClasses =
   'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium';
 ---
 
 {
-  href ? (
+  resolvedHref ? (
     <a
-      href={href}
+      href={resolvedHref}
       class:list={[baseClasses, meta.badgeClass, 'transition-opacity hover:opacity-85', className]}
     >
       <span class:list={['h-1.5 w-1.5 rounded-full', meta.dotClass]} aria-hidden="true" />

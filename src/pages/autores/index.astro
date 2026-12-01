@@ -6,6 +6,7 @@ import {
   getCategoryById,
 } from '../../lib/catalog';
 import { countArticlesByStatus, getTotalReadingTime } from '../../lib/editorial';
+import { withBase } from '../../lib/navigation';
 
 const authors = getAllAuthors().map((author) => {
   const articles = getArticlesByAuthor(author.id);
@@ -57,7 +58,7 @@ const totalArticles = authors.reduce((sum, entry) => sum + entry.totalCount, 0);
       {
         authors.map(({ author, totalCount, publishedCount, totalReadingTime, categoryNames }) => (
           <a
-            href={`/autores/${author.id}`}
+            href={withBase(`/autores/${author.id}`)}
             class="group flex flex-col justify-between rounded-lg border border-border bg-surface p-6 transition-colors hover:border-accent/50 hover:bg-surface-elevated"
           >
             <div class="space-y-4">
